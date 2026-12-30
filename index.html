@@ -1,177 +1,173 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>农村调查户收入月报工具 · 空白分享版</title>
+<title>农村调查户收入月报</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#183e36;--green:#106c50;--line:#d8e3dd;--muted:#597067;--soft:#e5f3ec;--red:#ae391a;font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:#f4f6f1;font-variant-numeric:tabular-nums}
-body,h1,h2,h3,p{margin:0}
+:root{font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;color:#173b33;background:#f3f6f2;--green:#11694f;--line:#dce5df;--muted:#587067;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
-button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #cbd9d2;min-width:0;padding:9px 13px;border-radius:9px}
+body,h1,h2,h3,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(94%,1060px);margin:auto}
+.flex,.between,.brand{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+header .wrap{padding:16px 0}
+.brand{font-size:21px;letter-spacing:.6px}
+.brand svg{width:38px}
+button,input,select,textarea{color:inherit;font:inherit;border-radius:9px;border:1px solid #cbdad2;padding:9px 12px;background:white;min-width:0}
 button,select{cursor:pointer}
 button{font-weight:600}
-button:hover:not(:disabled){background:#edf7f0;border-color:var(--green)}
-button.primary{background:var(--green);border-color:var(--green);color:white}
-button.primary:hover:not(:disabled){background:#0a553f}
-button:disabled{opacity:.48;cursor:default}
-:focus-visible{outline:3px solid #dbad4a;outline-offset:2px}
-input:focus{outline:2px solid #148264;outline-offset:0}
-.wrap{width:min(1120px,94%);margin:auto}
-header{background:white;border-bottom:1px solid var(--line)}
-.flex,header .wrap,.brand,.actions,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header .wrap,.between{justify-content:space-between}
-header .wrap{padding:16px 0}
-.brand{font-size:20px;font-weight:700;letter-spacing:.5px}
-.brand svg{width:39px;height:39px}
-.actions button{font-size:14px;padding:7px 14px}
-main{padding:24px 0 0}
-small,.muted,footer{font-size:13px;color:var(--muted)}
-footer{padding:20px 0 30px;line-height:1.9}
-.hero{position:relative;background:#103f35;color:white;border-radius:21px;overflow:hidden;padding:44px 38px;isolation:isolate}
-.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
-.hero small{color:#f8d787;font-size:14px;letter-spacing:2px}
-.hero h1{margin:9px 0 10px;font-size:34px;letter-spacing:1px}
-.hero p{color:#deeee5}
-h2{font-size:20px}
-h3{font-size:17px}
-.card{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 3px 8px #113a2e05}
-#setup{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:24px 26px;margin-top:18px}
-#setup>div{min-width:0}
-#setup label{display:block;margin:14px 0 5px;font-weight:600}
-#setup input,textarea{width:100%;font-size:16px}
-textarea{display:block;resize:vertical;line-height:1.7;margin-top:9px;tab-size:6}
-#preview{max-height:234px;overflow:auto;margin:14px 0;border-radius:9px;background:#f4f8f5}
-#preview p{padding:16px}
-#preview table{width:100%;border-collapse:collapse;text-align:left;overflow-wrap:anywhere}
-#preview th,#preview td{border-bottom:1px solid var(--line);padding:7px 10px}
-#preview th{position:sticky;top:0;background:var(--soft)}
-#preview td:last-child{white-space:nowrap}
-#confirmRoster{margin-top:12px}
-#rosterError{margin-top:6px}
-#list{max-height:610px;overflow-y:auto;overflow-wrap:anywhere}
-.house small:last-child{flex:none}
-dialog{width:min(430px,94%);border:0;color:var(--ink);border-radius:18px;padding:25px;box-shadow:0 18px 60px #08292129}
-dialog::backdrop{background:#0a2a2477}
-dialog .flex{margin:17px 0}
-dialog h2{margin-bottom:8px}
-dialog .actions{justify-content:flex-end;margin-top:22px}
-#year{width:100px}#month{width:84px}
-#warning{position:sticky;top:0;z-index:2;padding:12px;background:#ffe8dc;color:#922a10;font-weight:600;text-align:center}
-#warning button{padding:5px 12px;margin-left:10px}
-#notice{background:#fff4d7;color:#794c08;padding:9px 14px;margin-bottom:12px;border-radius:10px}
-.toolbar{margin-bottom:16px}
-.toolbar select{font-weight:600}
-#saved{color:var(--green);font-size:13px}
-.workspace{display:grid;grid-template-columns:266px minmax(0,1fr);gap:18px;align-items:start}
-aside{padding:16px 12px}
-aside>.between{padding:0 6px}
-progress{width:100%;height:7px;accent-color:var(--green)}
-.vill{padding:10px 7px 4px;font-size:13px;color:var(--muted)}
-.house{width:100%;border:1px solid transparent;display:flex;align-items:center;text-align:left;gap:9px;font-weight:500;padding:9px 8px}
-.house small:last-child{margin-left:auto}
-.house.active{background:var(--soft);border-color:#91c4ac;color:var(--green);font-weight:700}
-.good{color:var(--green)}
-.pending{color:#955b04}
-.bad,.error{color:var(--red)}
-input[aria-invalid=true]{background:#fff4f1;border-color:var(--red)}
-.entry{padding:22px 26px}
-#who{font-size:22px;overflow-wrap:anywhere}
-#village{font-size:14px;color:var(--green);margin-bottom:2px}
-#people{width:75px;text-align:center}
-.profile{gap:16px}
-.profile label{display:flex;align-items:center;gap:7px}
-#checks{margin:10px 0 0;background:#fff4d7;color:#784b05;border-radius:8px;font-size:14px;padding:10px}
-.hint{font-size:14px;color:var(--muted);margin:18px 0 8px;border-top:1px solid var(--line);padding-top:15px}
-.field{display:grid;grid-template-columns:112px 1fr 134px;align-items:center;gap:12px;margin-top:10px}
-.field label{font-weight:600}
-.field .flex{flex-wrap:nowrap;gap:6px}
-.field input{width:100%;font:16px/1.4 Arial,sans-serif;padding:10px 12px}
-.field button{color:var(--green);background:#f3f8f5;flex:none;font-size:14px}
-.field output{text-align:right;font-size:14px;overflow-wrap:anywhere}
-.field output.bad{font-size:13px}
-#totals{background:#e8f4ed;margin:16px 0 12px;border-radius:10px;padding:14px 16px;gap:20px}
-#totals b{font-size:20px;color:#125943}
-#totals small{margin-right:8px}
-.bottom button{padding:8px 13px}
-#summary{margin-top:16px;padding:18px 24px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;gap:12px}
-.metrics b{display:block;font-size:18px;overflow-wrap:anywhere}
-.subrow{margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:14px}
-.mobile{display:none}
-@media(max-width:980px){
-.hero svg{right:-130px;opacity:.7}
-.workspace{grid-template-columns:210px minmax(0,1fr);gap:12px}
-.entry{padding:16px}
-.field{grid-template-columns:94px 1fr 104px;gap:7px}
-.field button{padding:10px}
-#summary{padding:16px}
+button:hover:not(:disabled){background:#e7f5ed;border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#09573f}
+input,textarea{font-size:16px;width:100%}
+input::placeholder,textarea::placeholder{color:#84948d}
+input:read-only{background:#f4f7f5}
+button:focus-visible,select:focus-visible,input:focus,textarea:focus{outline:2px solid #239874;outline-offset:1px}
+input[aria-invalid=true]{border-color:#bd4829;background:#fff5ed}
+small,.muted{font-size:13px;color:var(--muted)}
+main{padding:18px 0 32px}
+#bar{margin-bottom:15px;flex-wrap:wrap}
+#bar .flex{gap:6px}
+#date{width:166px;cursor:pointer;font-weight:600}
+#bar button{padding:8px 13px}
+#towns{max-width:200px}
+#body{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:#fff;border-radius:17px;border:1px solid var(--line);padding:22px;box-shadow:0 3px 9px #14392d04;min-width:0}
+h2{font-size:20px}h3{font-size:17px}
+#title{color:var(--green)}
+#identity{display:grid;grid-template-columns:1.22fr .84fr 1fr 1fr;gap:10px;margin:14px 0 20px}
+#identity label{font-weight:600}
+#identity input{display:block;margin-top:6px;font-weight:400}
+#note{width:16px;height:16px;accent-color:var(--green)}
+.note{font-size:14px;gap:3px;color:var(--muted)}
+#moneyhead{padding-top:16px;border-top:1px solid var(--line);margin-bottom:10px}
+#moneyhead small{font-size:14px}
+.line{display:grid;grid-template-columns:100px minmax(0,1fr) 110px;align-items:center;gap:12px;margin-top:9px}
+.line label{font-weight:600}
+.line .flex{gap:6px}
+.line button{flex:none;font-size:14px;background:#edf6f0;color:var(--green);border:0;padding:11px}
+.line output{text-align:right;overflow-wrap:anywhere;color:var(--green);font-size:14px}
+.line .error,.error{color:#a6371e;font-size:14px}
+#live{display:flex;background:#edf6f1;border-radius:11px;padding:13px 16px;margin:16px 0 12px;gap:24px;flex-wrap:wrap}
+#live b{display:inline-block;margin-left:8px;font-size:20px;color:#0b6147}
+#save{width:100%;padding:12px;font-size:17px}
+#msg,#notice{color:#994318;background:#fff2db;border-radius:8px;padding:9px 12px;margin-bottom:12px}
+#msg:empty,#notice:empty{display:none}
+#notice.ok{background:#dcefe5;color:#106742}
+#intro{text-align:center;margin-top:9px;display:none}
+#side{min-width:0}
+#total{background:#113f35;color:white;border-radius:17px;position:relative;overflow:hidden;isolation:isolate;padding:20px 21px}
+#total svg{position:absolute;bottom:0;right:0;width:64%;z-index:-1}
+#total svg>path:first-of-type{display:none}
+#total small{color:#d5eee1}
+#total h2{font-size:30px;margin:5px 0;overflow-wrap:anywhere}
+#total p{font-size:14px;color:#ffe3a5}
+#stats{margin-bottom:14px}
+#stats .row,#villages>div{font-size:14px;padding:10px 2px 0;overflow-wrap:anywhere}
+#villages>div{border-top:1px solid var(--line);margin-top:9px}
+#roster{padding:17px;margin-top:15px}
+#list{margin-top:10px;max-height:420px;overflow-y:auto}
+#list button{width:100%;text-align:left;margin:3px 0;border-color:transparent;background:#f5f8f6;overflow-wrap:anywhere}
+#list button:hover,#list button.active{border-color:#8ac0a8;background:#e6f4ed}
+#list span{font-weight:400;font-size:14px;flex:none;color:var(--green)}
+#list p{padding:16px 0 7px;color:var(--muted);font-size:14px}
+#new{color:var(--green);padding:6px 12px}
+dialog{color:inherit;width:min(94%,490px);border:0;border-radius:17px;padding:22px}
+dialog::backdrop{background:#0c2a2266}
+dialog p,dialog textarea,dialog input{margin-top:12px}
+dialog button{padding:8px 11px}
+#links{display:grid;gap:10px;margin:18px 0}
+#preview{max-height:180px;overflow:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:left;overflow-wrap:anywhere}
+td,th{padding:5px;border-bottom:1px solid var(--line)}
+#rosterError{margin-bottom:10px}
+@media(max-width:940px){
+#body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.card{padding:16px}
+#identity{grid-template-columns:1fr 1fr}
+.line{grid-template-columns:90px minmax(0,1fr) 86px;gap:7px}
+.line button{padding:10px 7px}
+#live{gap:12px}
+#live b{display:block;margin:0}
+#live>div{flex:1}
 }
-@media(max-width:800px){
-.workspace{display:block}aside{display:none}.mobile{display:flex;margin-bottom:12px}
-.mobile select{flex:1;width:100%}
-#setup{grid-template-columns:1fr;gap:20px;padding:18px}
-.hero{padding:32px 24px 118px}
-.hero svg{height:155px;right:0;opacity:.95}
-.hero svg>path:first-of-type{display:none}
-.hero h1{font-size:26px}
-.brand{font-size:18px}
-main{padding-top:14px}
+@media(max-width:770px){
+#body{display:block}
+#side{margin-top:14px}
+#total svg{max-width:270px}
+#bar .muted{display:none}
+#intro{display:block}
 }
-@media(max-width:600px){
+@media(max-width:550px){
 :root{font-size:14px}
 header .wrap{padding:11px 0}
-.brand{font-size:16px;gap:6px;letter-spacing:0}
-.brand svg{width:29px;height:29px}
-.actions{gap:5px}
-.actions button{font-size:13px;padding:7px 9px}
-.wide{display:none}
-.wrap{width:94%}
-#setup{padding:14px}
-.hero{padding:23px 16px 103px}
-.hero svg{height:122px}
-.hero h1{font-size:23px}
-#home h2{font-size:17px}
-.toolbar .flex:first-child{width:100%;gap:5px}
-.toolbar select,.toolbar button{padding:9px 6px;font-size:14px}
-.toolbar select{flex:1}
-.toolbar select#dates{flex:1.25}
-.toolbar .flex:last-child{width:100%;justify-content:space-between}
-.entry,#summary{padding:14px 12px}
-.profile{gap:10px}
-.profile select,.profile input{padding:8px;font-size:16px}
-#people{width:60px}
-#who{font-size:19px}
-.hint{margin:12px 0 6px;padding-top:10px;font-size:13px}
-.field{grid-template-columns:85px minmax(0,1fr);gap:2px 5px;margin-top:9px}
-.field output{grid-column:2;text-align:left;font-size:13px}
-.field output:empty{display:none}
-.field button{padding:10px}
-#totals{gap:8px;justify-content:space-between;padding:12px 9px}
-#totals small{display:block}
-#totals b{font-size:18px}
-.bottom button{font-size:13px;padding:9px}
-.bottom,.bottom .flex{gap:5px}
-.metrics{grid-template-columns:1fr 1fr}
+.brand{font-size:17px;gap:6px;letter-spacing:0}
+.brand svg{width:30px}
+header button{font-size:13px;padding:7px 9px}
+header .flex{gap:5px}
+main{padding:11px 0}
+#bar{gap:7px;margin-bottom:10px}
+#date{width:146px;padding:6px 7px}
+#bar button{padding:7px 10px}
+#towns{flex:1;width:0;padding:7px 5px}
+.card{padding:13px;border-radius:14px}
+h2{font-size:18px}h3{font-size:16px}
+#identity{margin:9px 0 12px;gap:8px 10px}
+#identity input{margin-top:3px;padding:7px 9px}
+#moneyhead{padding-top:11px;display:block}
+#moneyhead small{font-size:13px;display:block;margin-top:3px}
+.line{grid-template-columns:82px minmax(0,1fr);gap:2px 5px;margin-top:7px}
+.line input{padding:7px 9px}
+.line button{padding:9px}
+.line output{grid-column:2;text-align:left;font-size:13px}
+.line output:empty{display:none}
+#live{padding:8px 11px;margin:11px 0 9px}
+#live b{font-size:18px;overflow-wrap:anywhere}
+#save{padding:10px}
+#intro{font-size:12px}
 }
-</style>
-</head>
+@media(max-width:370px){
+.brand{font-size:15px}
+.brand svg{width:24px}
+header button{padding:6px}
+#bar button{padding:7px}
+#date{width:137px}
+}
+</style></head>
 <body>
-<header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f654d"/><circle cx="25" cy="12" r="5" fill="#ffd182"/><path d="M5 17Q23 18 32 31M6 23Q17 23 23 33M34 18Q28 18 22 22M34 24L29 26" stroke="#fefff5" stroke-width="2.5" stroke-linecap="round"/></svg>农村调查户收入月报<span class="wide" style="margin-left:-10px">工具</span></div>
-<div class="actions"><button id="backup">备份<span class="wide">全部数据</span></button><button id="restore">恢复<span class="wide">备份</span></button><input id="file" hidden type="file" accept=".json,application/json"></div>
+<header><div class="wrap between">
+<h1 class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f654d"/><circle cx="25" cy="12" r="5" fill="#ffd182"/><path d="M5 17Q23 18 32 31M6 23Q17 23 23 33M34 18Q28 18 22 22M34 24L29 26" stroke="#fefff5" stroke-width="2.5" stroke-linecap="round"/></svg>农村调查户收入月报</h1>
+<div class="flex"><button id="export" hidden>导出 Excel</button><button id="more">更多</button></div>
 </div></header>
-<div id="warning" role="alert" hidden><span id="warningText"></span><button id="retry">重试保存</button></div>
 <main class="wrap">
-<div id="notice" role="status" hidden></div>
-<section id="home">
-<div class="hero">
-<small>空白分享版　 /　 本机离线使用</small>
-<h1>建一次名册，每月接着用</h1>
-<p>先录入调查户，核对后选择月份。下月自动沿用名册，收支和笔数留空。</p>
-<svg viewBox="0 0 620 240" aria-hidden="true">
+<div id="bar" class="between">
+<div class="flex"><button id="prev" aria-label="上个月">‹</button><input type="month" id="date" min="1900-01" max="9999-12" aria-label="报表月份"><button id="next" aria-label="下个月">›</button></div>
+<select id="towns" aria-label="切换乡镇" hidden></select>
+<span class="muted">数据仅保存在本浏览器，请定期备份。</span>
+</div>
+<div id="notice" role="status"></div>
+<div id="body">
+<section class="card" id="entry">
+<div class="between"><h2 id="title">填写第一户</h2><label class="flex note"><input id="note" type="checkbox">脱贫户</label></div>
+<div id="identity">
+<label>户主或称呼 <small class="error">必填</small><input id="n" autocomplete="off" placeholder="填称呼就能保存"></label>
+<label>家庭人数<input id="p" autocomplete="off" placeholder="几人" inputmode="numeric"></label>
+<label>乡镇<input id="town" autocomplete="off" placeholder="乡镇名称"></label>
+<label>村庄<input id="v" autocomplete="off" placeholder="村庄名称"></label>
+</div>
+<div id="moneyhead" class="between"><h3>本月收支（元）</h3><small>其余都可后补，填 0 表示没有发生。</small></div>
+<div id="fields"></div>
+<div id="live"><div><small>本户净收入暂计</small><b id="net">—</b></div><div><small>人均收入</small><b id="average">—</b></div></div>
+<div id="msg" role="alert"></div>
+<button id="save" class="primary">保存并下一户</button>
+<p id="intro" class="muted">数据仅保存在本浏览器，请定期备份。</p>
+</section>
+<div id="side">
+<div id="total"><svg viewBox="0 0 620 240" aria-hidden="true">
 <defs><linearGradient id="sky"><stop stop-color="#103f35"/><stop offset="1" stop-color="#276456"/></linearGradient></defs>
 <path fill="url(#sky)" d="M0 0H620V240H0z"/>
 <circle cx="460" cy="85" r="49" fill="#ffcf7d"/>
@@ -189,62 +185,31 @@ header .wrap{padding:11px 0}
 <path fill="#90b85e" d="M205 240Q396 168 620 142V240Z"/>
 <path fill="none" stroke="#487f4c" stroke-width="6" d="M269 243Q408 186 620 150M331 243Q467 184 620 159M400 243Q499 191 620 172M480 243Q552 201 620 188M553 244L620 209"/>
 <path fill="none" stroke="#f7e4ac" stroke-width="2" d="M290 57q8 -3 15 5q5 -10 15 -10M332 40q7 -1 12 6q6 -9 14 -8"/>
-</svg>
-</div>
-<div id="setup" class="card">
-<div>
-<h2>填写乡镇和名册</h2>
-<label for="townName">乡镇名称</label>
-<input id="townName" autocomplete="off" placeholder="输入乡镇全称">
-<label for="rows">村庄、户主姓名、家庭人数</label>
-<p class="muted">从 Excel 复制这三列，可带表头。手填时每户一行，用空格或逗号分隔。</p>
-<textarea id="rows" autocomplete="off" spellcheck="false" rows="5" placeholder="村庄　户主姓名　家庭人数"></textarea>
-<p class="bad" role="alert" id="rosterError"></p>
-</div>
-<div>
-<div class="between"><h2>核对名册</h2><b id="size" class="good"></b></div>
-<div id="preview"></div>
-<p class="muted">按村分组，村内保持录入顺序。请在建账前核对村庄和姓名，家庭人数可按月调整。</p>
-<div class="flex" id="confirmRoster"><button id="build" class="primary" disabled>核对无误，选择月份</button><button id="back" hidden>返回月报</button></div>
-</div>
-</div>
-</section>
-<section id="work" hidden>
-<div class="between toolbar">
-<div class="flex"><select id="town" aria-label="乡镇"></select><select id="dates" aria-label="已建月份"></select><button id="add">＋ 新建月份</button></div>
-<div class="flex"><span id="saved" role="status"></span><button class="primary" id="export">导出本月 Excel</button></div>
-</div>
-<div class="workspace">
-<aside class="card">
-<div class="between"><h3>调查户</h3><small id="count"></small></div>
-<progress id="progress" value="0"></progress>
+</svg><small id="caption">本月净收入（元）</small><h2 id="sum">—</h2><p id="count">已录 0 户</p></div>
+<section class="card" id="roster">
+<div id="stats" hidden></div>
+<div class="between"><h3 id="listTitle">已录户</h3><button id="new" hidden>＋ 添加一户</button></div>
 <div id="list"></div>
-</aside>
-<div>
-<div class="mobile flex"><select id="picker" aria-label="选择调查户"></select><small id="mobileCount"></small></div>
-<div class="card entry" id="entry">
-<div class="between">
-<div><div id="village"></div><h2 id="who"></h2></div>
-<div class="flex profile"><label>家庭人数<input inputmode="numeric" id="people" autocomplete="off"></label>
-<label>备注<select id="note"><option value="">留空</option><option value="yes">脱贫户</option></select></label></div>
-</div>
-<div id="checks" hidden><div class="bad" id="peopleError"></div></div>
-<p class="hint">只填本月发生额（元）。可填合计，或输入 <b>3000+2000+58.6</b>。没有发生填 0，空白表示未填。</p>
-<div id="fields"></div>
-<div id="totals" class="flex"></div>
-<div class="between bottom"><button id="zero">本户空项填 0</button><div class="flex"><button id="prev">上一户</button><button id="next" class="primary">下一户 →</button></div></div>
-</div>
-<section class="card" id="summary"></section>
-</div>
-</div>
 </section>
-<footer>名册和月报只保存在本机当前浏览器。请固定使用同一浏览器和文件路径，避免无痕模式。换设备、移动文件或清理浏览器前，请先备份。<br>分享时只发送原始空白 HTML 文件。JSON 备份含全部名册和月报，可在空白分享版恢复。备份和报表未加密，请妥善保管。</footer>
+</div>
+</div>
 </main>
-<dialog id="create">
-<h2 id="newTitle"></h2><p class="muted">沿用名册及此前已确认的户信息，收支和记账笔数全部留空。</p>
-<div class="flex"><input type="number" id="year" min="1900" max="9999" aria-label="年份">年<select id="month" aria-label="月份"></select>月</div>
-<p class="bad" id="dateError"></p>
-<div class="actions"><button id="cancel">取消</button><button id="start" class="primary">新建月报</button></div>
+<dialog id="menu">
+<div class="between"><h2 id="menuTitle">更多</h2><button id="close">关闭</button></div>
+<div id="links">
+<button id="batch">批量粘贴名册</button>
+<button id="backup">备份全部数据</button>
+<button id="restore">恢复备份</button>
+</div>
+<input id="file" hidden type="file" accept=".json,application/json">
+<div id="importer" hidden>
+<p>从 Excel 粘贴村庄、户主姓名和家庭人数三列。也可每行只写一个称呼，只追加新户。</p>
+<input id="townName" placeholder="乡镇名称（选填）" aria-label="批量导入乡镇" autocomplete="off">
+<textarea id="rows" rows="4" placeholder="每户一行，列之间可用空格分隔" aria-label="粘贴名册"></textarea>
+<b id="size"></b><div id="preview"></div><div id="rosterError" class="error"></div>
+<button class="primary" id="build" disabled>加入本月名册</button>
+</div>
+<p class="muted">换设备或清理浏览器前请先备份。备份含所有乡镇的名册和月报，未加密，请妥善保管。</p>
 </dialog>
 <script>/*The MIT License (MIT)
 
@@ -314,6 +279,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  * @copyright Louis-Dominique Dubeau
  */function n(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=n,r.isNCNameChar=function(e){return n(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
 
+
 </script>
 <script>
 'use strict'
@@ -340,27 +306,6 @@ function amount(raw){
   }
   return cents
 }
-function compute(r,h){
-  const values=r.fields.map((x,i)=>i!==5?amount(x):x===''?null:countOk(x)?Number(x):NaN)
-  const invalid=values.some(Number.isNaN)||!peopleOk(r.p)
-  const net=values.slice(0,5).every(Number.isFinite)?values[0]+values[1]+values[2]+values[3]-values[4]:null
-  const status=invalid?'请改正':values.every(Number.isFinite)?'已填齐':values.every(v=>v===null)?'未填':'未填齐'
-  return {values,status,net,p:Number(r.p),done:status==='已填齐',v:h.v}
-}
-function sums(items){
-  const total=fn=>items.reduce((a,b)=>a+fn(b),0)
-  const p=total(r=>r.p),net=total(r=>r.net),count=total(r=>r.values[5]),size=items.length
-  return {p,net,count,size,avg:size?average(net,p):null,each:size?average(count*100,size):null}
-}
-
-let db={version,roster:{},months:{},last:''}, snapshot=null,dirty=false,blocked=false
-let town='',date='',index=0,targetTown='',busy=false
-const lastView=Object.create(null)
-const id=()=>town+'/'+date
-const data=()=>db.months[id()]
-const row=()=>data()[index]
-const dates=t=>Object.keys(db.months).filter(k=>k.startsWith(t+'/')).map(k=>k.split('/')[1]).sort().reverse()
-const villages=t=>[...new Set(db.roster[t].map(h=>h.v))]
 function nameOk(s){
   return typeof s==='string'&&s===s.trim()&&s.length>0&&!/[\u0000-\u001f<>&"\/\\:*?|]/.test(s)
 }
@@ -387,31 +332,34 @@ function preview(){
   const t=$('townName').value.trim()
   try{
     if(t&&!townOk(t))throw Error('乡镇名称含特殊字符，请使用常用地名。')
-    if(Object.hasOwn(db.roster,t))throw Error('本机已建过该乡镇，请返回月报后在乡镇列表选择。')
+
     if(!$('rows').value.trim())return
     const input=[]
     $('rows').value.split(/\r?\n/).forEach((line,i)=>{
       if(!line.trim())return
       const cols=(line.includes('\t')?line.split('\t'):line.trim().split(/[,，]/.test(line)?/[,，]/:/\s+/)).map(c=>c.trim())
+      if(cols.length===1)cols.splice(0,1,'',cols[0],'')
+      if(cols.length===2)cols.push('')
       if(cols.length!==3)throw Error('第 '+(i+1)+' 行需要三列，请只复制村庄、户主姓名和家庭人数。')
       const [v,n,p]=cols
       if(!input.length&&/^(村庄|村名|行政村|村)$/.test(v)&&/^(户主|户主姓名|姓名)$/.test(n)&&/^(家庭成员数|家庭人数|人数|人口数|家庭人口数)$/.test(p))return
-      if(!nameOk(v)||!nameOk(n))throw Error('第 '+(i+1)+' 行的村庄或户主姓名为空或含特殊字符。')
-      if(!peopleOk(p))throw Error('第 '+(i+1)+' 行的家庭人数须为 1 至 999 的整数。')
-      input.push({v,n,p:String(Number(p))})
+      if((v&&!nameOk(v))||!nameOk(n))throw Error('第 '+(i+1)+' 行的村庄或户主姓名为空或含特殊字符。')
+      if(p&&!peopleOk(p))throw Error('第 '+(i+1)+' 行的家庭人数须为 1 至 999 的整数。')
+      input.push({v,n,p})
     })
-    const list=groupRows(input)
-    $('size').textContent=new Set(list.map(h=>h.v)).size+' 村 · '+list.length+' 户 · '+list.reduce((s,h)=>s+Number(h.p),0)+' 人'
+    const list=input
+    if(!list.length)throw Error('请填写一户。')
+    if(new Set(list.map(houseId)).size!==list.length)throw Error('同一村庄有重名称呼，请加区分标识。')
+    $('size').textContent=list.length+' 户'
     $('preview').innerHTML='<table><thead><tr><th>村庄</th><th>户主姓名</th><th>人数</th></tr></thead><tbody>'+list.map(({v,n,p})=>'<tr><td>'+v+'</td><td>'+n+'</td><td>'+p+'</td></tr>').join('')+'</tbody></table>'
-    if(!t)throw Error('请输入乡镇名称。')
+
     $('build').disabled=false
     return list
   }catch(err){$('rosterError').textContent=err.message}
 }
 $('townName').oninput=$('rows').oninput=preview
-$('build').onclick=()=>{if(preview())newMonth($('townName').value.trim())}
-$('back').onclick=()=>openMonth(town,date)
-function parseBackup(text){
+
+function legacy(text){
   const obj=JSON.parse(text),months={},roster={}
   if(obj.version!==version||!obj.roster||typeof obj.roster!=='object'||Array.isArray(obj.roster)||typeof obj.months!=='object'||Array.isArray(obj.months))throw Error()
   for(const [t,rows] of Object.entries(obj.roster)){
@@ -430,39 +378,6 @@ function parseBackup(text){
   if(!Object.hasOwn(months,obj.last)||typeof obj.last!=='string'||Object.keys(roster).some(t=>!Object.keys(months).some(k=>k.startsWith(t+'/'))))throw Error()
   return {version,roster,months,last:obj.last}
 }
-function notice(msg=''){
-  $('notice').hidden=!msg
-  $('notice').textContent=msg
-}
-function warning(msg){
-  $('warning').hidden=!msg
-  $('warningText').textContent=msg
-  $('retry').hidden=blocked
-  $('saved').textContent=msg?'未保存，请先备份':'✓ 已保存到本机'
-  $('saved').style.color=msg?'#ae391a':''
-}
-function save(){
-  dirty=true
-  if(blocked)return false
-  try{
-    if(localStorage.getItem(key)!==snapshot){
-      warning('其他窗口已更改记录。请先备份当前数据，再重新打开，避免覆盖。')
-      return false
-    }
-    const text=JSON.stringify(db)
-    localStorage.setItem(key,text)
-    snapshot=text
-    dirty=false
-    warning('')
-    return true
-  }catch{
-    warning('本机保存失败，请勿关闭。先备份，再检查浏览器权限和剩余空间。')
-    return false
-  }
-}
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
-window.addEventListener('storage',e=>{if(e.key===key||e.key===null)warning('其他窗口已更改记录，请重新打开。如有未保存的数据，请先备份。')})
-$('retry').onclick=()=>save()
 function download(file,name){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(file)
@@ -470,191 +385,10 @@ function download(file,name){
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
-$('backup').onclick=()=>{
-  if(!db.last)return alert('请先新建月报。')
-  try{
-    download(new Blob([JSON.stringify(db)],{type:'application/json'}),'月报分享版备份-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'.json')
-    notice('请在浏览器下载记录中确认备份已保存。备份含全部乡镇的已建月份与未填齐的草稿。')
-  }catch{alert('备份下载失败，请检查浏览器的下载权限。')}
-}
-$('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{
-  const file=e.target.files[0]
-  e.target.value=''
-  if(!file)return
-  let incoming
-  try{incoming=parseBackup(await file.text())}
-  catch{return alert('备份无法识别或名册版本不同。本机记录未改动。')}
-  for(const [t,list] of Object.entries(incoming.roster)){
-    if(db.roster[t]&&JSON.stringify(db.roster[t])!==JSON.stringify(list))return alert(t+' 的名册与本机不同。为防止记录错位，未恢复任何数据。')
-  }
-  const keys=Object.keys(incoming.months)
-  const overlap=keys.filter(k=>db.months[k]&&JSON.stringify(db.months[k])!==JSON.stringify(incoming.months[k]))
-  if(!confirm(`将恢复 ${keys.length} 份月报，保留备份以外的月份。${overlap.length?'\n以下 '+overlap.length+' 份同月记录有差异，将被备份内容替换。请先备份本机数据。\n'+overlap.slice(0,8).join('、')+(overlap.length>8?'…':''):''}\n确定恢复吗？`))return
-  const previous=db,wasDirty=dirty
-  db={version,roster:{...db.roster,...incoming.roster},last:incoming.last,months:{...db.months,...incoming.months}}
-  if(!save()){
-    db=previous;dirty=wasDirty
-    alert('恢复保存失败，未替换本机记录。')
-    return
-  }
-  for(const t of Object.keys(db.roster))delete lastView[t]
-  openMonth(...db.last.split('/'))
-  notice('已恢复 '+keys.length+' 份月报。可切换乡镇和月份查看。')
-}
-function newMonth(t){
-  targetTown=t
-  const latest=dates(t)[0]
-  const now=latest?new Date(+latest.slice(0,4),+latest.slice(-2),1):new Date()
-  $('newTitle').textContent=t+' · 新建月报'
-  $('year').value=now.getFullYear()
-  $('month').value=now.getMonth()+1
-  $('dateError').textContent=''
-  $('create').showModal()
-}
-$('start').onclick=()=>{
-  const t=targetTown,ym=$('year').value+'-'+pad($('month').value),k=t+'/'+ym
-  if(!validDate(ym))return $('dateError').textContent='请填写 1900 至 9999 之间的四位年份。'
-  if(!db.roster[t]){
-    const list=preview()
-    if(!list){$('create').close();return}
-    db.roster[t]=list
-  }
-  const exists=!!db.months[k]
-  if(!exists){
-    const history=dates(t).filter(d=>d<ym).map(d=>db.months[t+'/'+d])
-    db.months[k]=db.roster[t].map((h,i)=>{
-      const previous=history.map(rows=>rows[i])
-      const p=previous.find(r=>peopleOk(r.p))
-      return {p:p?.p||h.p,note:previous[0]?.note||false,fields:Array(6).fill('')}
-    })
-  }
-  $('create').close()
-  openMonth(t,ym)
-  if(exists)notice(dateName(ym)+'已建过，已打开原记录，没有覆盖数据。')
-}
-$('cancel').onclick=()=>$('create').close()
-$('add').onclick=()=>newMonth(town)
-$('town').onchange=e=>{
-  const t=e.target.value
-  if(t)return openMonth(t,lastView[t]||dates(t)[0])
-  notice()
-  $('town').value=town
-  $('home').hidden=false;$('work').hidden=true;$('back').hidden=false
-  $('townName').value='';$('rows').value=''
-  preview()
-  $('townName').focus()
-}
-$('dates').onchange=e=>openMonth(town,e.target.value)
-function openMonth(t,ym){
-  town=t;date=ym;lastView[t]=ym
-  $('home').hidden=true;$('work').hidden=false
-  $('town').innerHTML=options([...Object.keys(db.roster).map(name=>[name,name]),['','＋ 新增乡镇']])
-  $('town').value=t
-  $('rows').value='';$('townName').value='';preview()
-  $('dates').innerHTML=options(dates(t).map(d=>[d,dateName(d)]))
-  $('dates').value=ym
-  db.last=id()
-  save()
-  const first=data().findIndex((r,i)=>!compute(r,db.roster[t][i]).done)
-  show(Math.max(0,first))
-}
-function show(i,move=false){
-  notice()
-  index=i
-  const h=db.roster[town][i],r=row()
-  $('who').textContent=h.n
-  $('village').textContent=h.v+'　'+(i+1)+' / '+data().length+' 户'
-  $('people').value=r.p
-  $('note').value=r.note?'yes':''
-  r.fields.forEach((s,j)=>$('field'+j).value=s)
-  $('prev').disabled=i===0
-  $('next').disabled=i===data().length-1
-  refresh()
-  if(move){
-    if(window.innerWidth<=800)$('picker').scrollIntoView({block:'start'})
-    else $('field0').focus({preventScroll:true})
-  }
-}
-function update(){
-  notice()
-  save()
-  refresh()
-}
-$('people').oninput=e=>{
-  row().p=e.target.value
-  update()
-}
-$('note').onchange=e=>{
-  row().note=e.target.value==='yes'
-  update()
-}
-$('zero').onclick=()=>{
-  row().fields.forEach((v,i)=>{if(v==='')row().fields[i]=$('field'+i).value='0'})
-  update()
-}
-$('prev').onclick=()=>show(index-1,true)
-$('next').onclick=()=>show(index+1,true)
-$('picker').onchange=e=>show(+e.target.value)
-$('list').onclick=e=>{const button=e.target.closest('button');if(button)show(+button.value,true)}
-function fields(){
-  $('fields').innerHTML=labels.map((label,i)=>`<div class="field">
-  <label for="field${i}">${label}${i===4?'<br><small class="pending">填正数自动扣</small>':i===5?'<br><small>单独填笔数</small>':''}</label>
-  <div class="flex"><input id="field${i}" autocomplete="off" inputmode="${i===5?'numeric':'decimal'}" aria-describedby="result${i}" placeholder="${i===5?'0 或正整数':'未填'}">
-  ${i===5?'':'<button value="'+i+'" tabindex="-1" aria-label="'+label+'再加一笔">＋ 一笔</button>'}</div><output id="result${i}"></output></div>`).join('')
-  labels.forEach((_,i)=>{
-    const el=$('field'+i)
-    el.oninput=()=>{row().fields[i]=el.value;update()}
-    el.onkeydown=e=>{
-      if(e.key==='Enter'&&!e.isComposing){
-        e.preventDefault()
-        if(i<5)$('field'+(i+1)).focus()
-        else if(index+1<data().length)show(index+1,true)
-      }
-    }
-  })
-  $('fields').onclick=e=>{
-    if(e.target.tagName!=='BUTTON')return
-    const i=+e.target.value,el=$('field'+i)
-    if(Number.isFinite(amount(el.value))){
-      el.value+='+'
-      el.oninput()
-    }
-    el.focus()
-    el.setSelectionRange(el.value.length,el.value.length)
-  }
-}
-const computed=()=>data().map((r,i)=>compute(r,db.roster[town][i]))
-function refresh(){
-  const all=computed(),r=all[index],done=all.filter(a=>a.done)
-  const peopleInvalid=!peopleOk(row().p)
-  $('people').setAttribute('aria-invalid',peopleInvalid)
-  $('peopleError').textContent=peopleInvalid?'家庭人数须为 1 至 999 的整数。':''
-  $('checks').hidden=!peopleInvalid
-  r.values.forEach((v,i)=>{
-    const invalid=Number.isNaN(v),out=$('result'+i)
-    $('field'+i).setAttribute('aria-invalid',invalid)
-    out.className=invalid?'bad':'good'
-    out.textContent=invalid?(i===5?'填 0 至 999999999 的整数':/[\+＋]$/.test(row().fields[i])?'请补上下一笔':'填非负金额，最多两位小数，合计须低于 100 亿元'):v===null?'':i===5?v+' 笔':'= '+money(v)
-  })
-  const net=r.net
-  $('totals').innerHTML=`<div><small>本户净收入（元）</small><b>${money(net)}</b></div><div><small>本户人均（元）</small><b>${money(peopleInvalid||net===null?null:average(net,r.p))}</b></div>`
-  $('count').textContent=$('mobileCount').textContent=done.length+'/'+all.length+' 户已填齐'
-  $('progress').max=all.length;$('progress').value=done.length
-  $('list').innerHTML=all.map((a,i)=>`${a.v!==all[i-1]?.v?'<div class="vill">'+a.v+'</div>':''}<button value="${i}" class="house ${i===index?'active':''}"><small>${pad(i+1)}</small>${db.roster[town][i].n}<small class="${a.done?'good':a.status==='请改正'?'bad':a.status==='未填'?'':'pending'}">${a.status}</small></button>`).join('')
-  $('picker').innerHTML=options(all.map((a,i)=>[i,`${i+1}. ${a.v} · ${db.roster[town][i].n}　${a.status}`]))
-  $('picker').value=index
-  const s=sums(done)
-  const metrics=[['净收入合计（元）',money(s.size?s.net:null)],['人均可支配收入（元）',money(s.avg)],['记账笔数合计',s.size?s.count+' 笔':'—'],['户均记账笔数',s.size?money(s.each)+' 笔':'—']]
-  $('summary').innerHTML=`<div class="between"><h3>${town} · ${dateName(date)}</h3><small class="${done.length===all.length?'good':'pending'}">${done.length===all.length?'已全部填齐':'暂仅统计已填齐的户'}　${s.size} 户 / ${s.p} 人</small></div>
-  <div class="metrics">${metrics.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`+
-  (villages(town).length===1?'':villages(town).map(v=>{
-    const g=sums(done.filter(a=>a.v===v))
-    return `<div class="subrow"><b>${v}</b>　${g.size} 户 / ${g.p} 人　${g.size?'净收入 '+money(g.net)+' 元　人均 '+money(g.avg)+' 元　共 '+g.count+' 笔　户均 '+money(g.each)+' 笔':'暂无填齐记录'}</div>`
-  }).join(''))
-}
-
 function workbook(t,ym,all){
+  const partial=all.some(r=>!r.complete)
+  const mark=partial?'暂计':'合计'
+  const yuan=c=>c===null?null:c/100
   const wb=new ExcelJS.Workbook()
   wb.calcProperties.fullCalcOnLoad=true
   const [year,month]=ym.split('-').map(Number)
@@ -663,7 +397,7 @@ function workbook(t,ym,all){
   const sheet=wb.addWorksheet('收入明细',opts),stat=wb.addWorksheet('统计',opts)
   const num='#,##0.00;[Red]-#,##0.00;0.00'
   const line={style:'thin',color:{argb:'FF454545'}}
-  const fx=(formula,result)=>({formula,result})
+  const fx=(formula,result)=>result===null?null:{formula,result}
   function format(sh,idx,n,fill,bold=false,height=31){
     const r=sh.getRow(idx)
     r.height=height
@@ -686,10 +420,10 @@ function workbook(t,ym,all){
   span(sheet,'A1:N1','农村居民人均可支配收入调查户收入情况统计表（内部资料注意保密）',19,'center',true)
   sheet.getRow(1).height=45
   span(sheet,'A2:C2','单位：元')
-  span(sheet,'D2:I2',dates,12,'center')
+  span(sheet,'D2:I2',dates+(partial?'　暂计（有未填项）':''),12,'center')
   span(sheet,'J2:N2','乡镇党委书记签字：')
   sheet.getRow(2).height=34
-  sheet.addRow(['序号','乡镇','村庄','户主姓名','家庭成员数',...labels.slice(0,5),'净收入','人均可支配收入','记账笔数','备注'])
+  sheet.addRow(['序号','乡镇','村庄','户主姓名','家庭成员数',...labels.slice(0,5),partial?'净收入暂计':'净收入','人均可支配收入','记账笔数','备注'])
   format(sheet,3,14,'FFE9EFED',true,38)
   const groups=[]
   let i=0
@@ -702,26 +436,26 @@ function workbook(t,ym,all){
     sheet.addRow([label])
     span(sheet,`A${n}:D${n}`,label,11,'center',true)
     for(const c of 'EFGHIJKLM'){
-      const value=c==='E'?g.p:c==='K'?g.net/100:c==='L'?g.avg/100:c==='M'?g.count:items.reduce((a,b)=>a+b.values['FGHIJ'.indexOf(c)],0)/100
+      const value=c==='E'?g.p:c==='K'?yuan(g.net):c==='L'?yuan(g.avg):c==='M'?g.count:yuan(sumKnown(items.map(r=>r.values['FGHIJ'.indexOf(c)])))
       const formula=c==='L'?`ROUND(K${n}/E${n},2)`:`SUM(${ref(c)})`
       sheet.getCell(c+n).value=fx(formula,value)
     }
     styleRow(n,true)
     return {label,n,g}
   }
-  for(const v of villages(t)){
+  for(const v of villages(all)){
     const members=all.filter(a=>a.v===v)
     const start=sheet.rowCount+1
     for(const a of members){
       const n=sheet.rowCount+1
-      sheet.addRow([i+1,t,v,db.roster[t][i].n,a.p,...a.values.slice(0,5).map(v=>v/100),fx(`ROUND(SUM(F${n}:I${n})-J${n},2)`,a.net/100),fx(`ROUND(K${n}/E${n},2)`,average(a.net,a.p)/100),a.values[5],data()[i].note?'脱贫户':null])
+      sheet.addRow([i+1,t||null,v||null,a.n,a.p,...a.values.slice(0,5).map(yuan),fx(`ROUND(SUM(F${n}:I${n})-J${n},2)`,yuan(a.net)),fx(`ROUND(K${n}/E${n},2)`,a.p&&a.net!==null?average(a.net,a.p)/100:null),a.values[5],a.note?'脱贫户':null])
       styleRow(n)
       i++
     }
     const end=sheet.rowCount
-    groups.push(total(v+'小计',members,c=>c+start+':'+c+end))
+    groups.push(total((v||'村庄未填')+(partial?'暂计':'小计'),members,c=>c+start+':'+c+end))
   }
-  const townTotal=total(t+'合计',all,c=>groups.map(g=>c+g.n).join(','))
+  const townTotal=total((t||'本月')+mark,all,c=>groups.map(g=>c+g.n).join(','))
   const end=sheet.rowCount+1
   span(sheet,`A${end}:N${end}`,'说明：仅统计'+dates+'实际发生额。经营性支出按正数扣除。人均可支配收入按净收入合计除以总人数计算。备注栏只填“脱贫户”。')
   sheet.getRow(end).height=38
@@ -730,55 +464,334 @@ function workbook(t,ym,all){
   stat.columns=[24,13,13,22,23,19,19].map(width=>({width}))
   span(stat,'A1:G1',t+'调查户收入统计（内部资料注意保密）',17,'center',true)
   stat.getRow(1).height=40
-  span(stat,'A2:G2',dates+'　仅统计当月发生额',11,'center')
+  span(stat,'A2:G2',dates+(partial?'　暂计，仅统计已填金额和笔数':'　仅统计当月发生额'),11,'center')
   stat.getRow(2).height=27
-  stat.addRow(['村庄 / 乡镇','调查户数','总人数','净收入合计（元）','人均可支配收入（元）','记账笔数合计','户均记账笔数'])
+  stat.addRow(['村庄 / 乡镇','调查户数','总人数','净收入'+mark+'（元）','人均可支配收入（元）','记账笔数'+mark,'户均记账笔数'])
   format(stat,3,7,'FFE9EFED',true,38)
   for(const {label,n,g} of [...groups,townTotal]){
     const r=stat.rowCount+1,link=(c,val)=>fx(`'收入明细'!${c}${n}`,val)
-    stat.addRow([label,g.size,link('E',g.p),link('K',g.net/100),link('L',g.avg/100),link('M',g.count),fx(`ROUND(F${r}/B${r},2)`,g.each/100)])
+    stat.addRow([label,g.size,link('E',g.p),link('K',yuan(g.net)),link('L',yuan(g.avg)),link('M',g.count),fx(`ROUND(F${r}/B${r},2)`,yuan(g.each))])
     format(stat,r,7,n===townTotal.n?'FFE9EFED':null,n===townTotal.n)
     for(const c of 'DEG')stat.getCell(c+r).numFmt=num
   }
   return wb
 }
+
+const format='monthly-households-v2'
+const now=new Date(),current=now.getFullYear()+'-'+pad(now.getMonth()+1)
+const blank=()=>Array(6).fill('')
+const villages=rows=>[...new Set(rows.map(r=>r.v))]
+const byId=(t,d)=>t+'/'+d
+const houseId=r=>r.v+'\t'+r.n
+let db={version:format,months:{},last:''},snapshot=null,town='',date=current,index=-1,rows=[],dirty=false,busy=false
+const field=i=>$('f'+i)
+const towns=()=>[...new Set(Object.keys(db.months).filter(k=>db.months[k].length).map(k=>k.split('/')[0]))]
+const dates=t=>Object.keys(db.months).filter(k=>k.startsWith(t+'/')).map(k=>k.split('/')[1]).sort().reverse()
+const values=()=>labels.map((_,i)=>field(i).value)
+const currentTown=()=> $('town').value.trim()
+function compute(r){
+  const values=r.fields.map((x,i)=>i!==5?amount(x):x===''?null:countOk(x)?Number(x):NaN)
+  const invalid=values.some(Number.isNaN)||!!r.p&&!peopleOk(r.p)
+  const a=values.slice(0,5)
+  const net=a.some(Number.isNaN)||a.every(v=>v===null)?null:a[0]+a[1]+a[2]+a[3]-a[4]
+  const p=peopleOk(r.p)?Number(r.p):null
+  return {...r,p,values,net,invalid,done:r.saved&&!invalid,complete:!!town&&!!r.v&&p!==null&&values.every(Number.isFinite)}
+}
+function sumKnown(values){
+  const nums=values.filter(Number.isFinite)
+  return nums.length?nums.reduce((a,b)=>a+b,0):null
+}
+function sums(items){
+  const size=items.length,p=items.every(a=>a.p)?sumKnown(items.map(a=>a.p)):null
+  const net=sumKnown(items.map(a=>a.net)),count=sumKnown(items.map(a=>a.values[5]))
+  const avg=p&&items.every(a=>a.net!==null)?average(net,p):null
+  const each=size&&items.every(a=>Number.isFinite(a.values[5]))?average(count*100,size):null
+  return {size,p,net,count,avg,each}
+}
+function parse(text){
+  const input=JSON.parse(text)
+  if(input.version===version){
+    const old=legacy(text)
+    for(const [k,records] of Object.entries(old.months)){
+      const t=k.split('/')[0]
+      old.months[k]=records.map((r,i)=>({...old.roster[t][i],...r,saved:r.fields.some(x=>x!=='')}))
+    }
+    return {version:format,months:old.months,last:old.last}
+  }
+  if(input.version!==format||typeof input.last!=='string'||!Object.hasOwn(input.months,input.last)||Array.isArray(input.months))throw Error()
+  const months={}
+  for(const [k,records] of Object.entries(input.months)){
+    const [t,d]=k.split('/')
+    if((t&&!townOk(t))||!validDate(d)||byId(t,d)!==k||!Array.isArray(records))throw Error()
+    const seen=new Set()
+    months[k]=records.map(({v,n,p,note,fields,saved})=>{
+      if((v!==''&&!nameOk(v))||typeof saved!=='boolean'||!nameOk(n)||seen.has(houseId({v,n}))||typeof p!=='string'||/[\r\n]/.test(p)||typeof note!=='boolean'||!Array.isArray(fields)||fields.length!==6||fields.some(x=>typeof x!=='string'||/[\r\n]/.test(x)))throw Error()
+      seen.add(houseId({v,n}))
+      return {v,n,p,note,fields,saved}
+    })
+  }
+  return {version:format,months,last:input.last}
+}
+function monthRows(t,d){
+  const existing=db.months[byId(t,d)]
+  if(existing)return existing
+  const history=dates(t)
+  const source=history.find(m=>m<d)||history.at(-1)
+  if(!source)return []
+  return db.months[byId(t,source)].map(({v,n,p,note})=>({v,n,p,note,fields:blank(),saved:false}))
+}
+function message(s='',ok=false){
+  $('notice').textContent=s
+  $('notice').className=ok?'ok':''
+}
+function save(next){
+  try{
+    if(localStorage.getItem(key)!==snapshot){
+      alert('其他窗口已修改记录，未覆盖数据。请记下未保存的内容后刷新。')
+      return false
+    }
+    const text=JSON.stringify(next)
+    localStorage.setItem(key,text)
+    snapshot=text
+    db=next
+    return true
+  }catch{
+    alert('本次没有保存成功。请勿关闭，请检查浏览器存储权限或空间后重试。')
+    return false
+  }
+}
+function storeMonth(t,d,list){
+  const k=byId(t,d)
+  return save({version:format,months:{...db.months,[k]:list},last:k})
+}
+const leave=()=>!dirty||confirm('这户的改动还没保存。放弃改动并继续吗？')
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)message('其他窗口已修改记录，请在刷新前记下未保存的内容。')})
+function evaluateRows(){
+  return rows.map(compute)
+}
+function display(t,d,choice,carry=''){
+  message()
+  dirty=false
+  town=t;date=d;rows=monthRows(t,d)
+  const existing=towns()
+  $('towns').hidden=!existing.length
+  $('towns').innerHTML=options([...existing.map(t=>[t,t||'乡镇未填']),['/','＋ 新乡镇']])
+  $('towns').value=existing.includes(t)?t:'/'
+  $('date').value=d
+  $('date').readOnly=false
+  $('export').hidden=rows.length===0
+  const all=evaluateRows()
+  index=choice??all.findIndex(r=>!r.done)
+  const r=rows[index]
+  $('town').value=t
+  $('v').value=r?r.v:carry||rows.at(-1)?.v||''
+  $('n').value=r?.n||''
+  $('p').value=r?.p||''
+  $('note').checked=r?.note||false
+  labels.forEach((_,i)=>field(i).value=r?.fields[i]??'')
+  $('title').textContent=r?(all[index].done?'修改第 ':'填写第 ')+(index+1)+' 户':rows.length?'添加第 '+(rows.length+1)+' 户':'填写第一户'
+  $('save').textContent=r&&all[index].done?'保存修改':'保存并下一户'
+  $('new').hidden=!r
+  $('msg').textContent=''
+  $('entry').querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))
+  live()
+  summary(all)
+  if(rows.length&&!db.months[byId(t,d)])message('已沿用名册。请填写'+dateName(d)+'的收支和笔数。',true)
+}
+function summary(all){
+  const done=all.filter(r=>r.done),g=sums(all)
+  const mark=all.some(r=>!r.complete)?'暂计':'合计'
+  $('caption').textContent=dateName(date)+' · 净收入'+mark+'（元）'
+  $('sum').textContent=g.size?money(g.net):'—'
+  $('count').textContent='已录 '+done.length+' 户'+(all.length>done.length?' · 待填 '+(all.length-done.length)+' 户':g.p?' · '+g.p+' 人':'')
+  $('stats').hidden=!done.length
+  $('stats').innerHTML='<h3>本月'+mark+'</h3><div class="row">人均收入 '+money(g.avg)+' 元　共 '+(g.count??'—')+' 笔　户均 '+money(g.each)+' 笔</div><div id="villages">'+villages(all).map(v=>{
+    const a=sums(all.filter(r=>r.v===v))
+    return '<div><b>'+(v||'村庄未填')+'</b>　'+a.size+' 户'+(a.p?' · '+a.p+' 人':'')+'<br>净收入 '+money(a.net)+' 元　人均 '+money(a.avg)+' 元<br>共 '+(a.count??'—')+' 笔　户均 '+money(a.each)+' 笔</div>'
+  }).join('')+'</div>'
+  $('listTitle').textContent=all.length?'本月名册 · 点开修改':'已录户'
+  $('list').innerHTML=all.length?all.map((r,i)=>'<button class="between '+(i===index?'active':'')+'" value="'+i+'"><div>'+r.n+' <small>'+r.v+'</small></div><span>'+(r.invalid?'请改正':!r.saved?'待录':r.net===null?'待补充':money(r.net)+' 元')+'</span></button>').join(''):'<p>保存第一户后，在这里查看或修改。</p>'
+}
+function selectRow(i){
+  if(!leave())return
+  display(town,date,i)
+  window.scrollTo(0,0)
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)selectRow(+b.value)}
+$('new').onclick=()=>selectRow(-1)
+$('towns').onchange=e=>{
+  const t=e.target.value
+  if(!leave()){$('towns').value=towns().includes(town)?town:'/';return}
+  display(t==='/'?'':t,date,t==='/'?-1:undefined)
+  if(t==='/')$('v').value=''
+}
+function shift(d){
+  if(!validDate(d)||!leave()){$('date').value=date;return}
+  display(town,d)
+}
+$('date').onchange=e=>shift(e.target.value)
+function step(n){
+  const x=new Date(Number(date.slice(0,4)),Number(date.slice(-2))-1+n,1)
+  shift(x.getFullYear()+'-'+pad(x.getMonth()+1))
+}
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+function fields(){
+  $('fields').innerHTML=labels.map((l,i)=>'<div class="line"><label for="f'+i+'">'+l+'</label><div class="flex"><input id="f'+i+'" autocomplete="off" aria-describedby="out'+i+'" inputmode="'+(i===5?'numeric':'decimal')+'" placeholder="'+(i===5?'笔数可后补':i===4?'填正数，自动扣':i===0?'可用加号连着填':'金额')+'">'+(i===5?'':'<button value="'+i+'" aria-label="'+l+'再加一笔" tabindex="-1">＋ 一笔</button>')+'</div><output id="out'+i+'"></output></div>').join('')
+  $('entry').oninput=e=>{
+    dirty=true
+    message()
+    $('msg').textContent=''
+    e.target.removeAttribute('aria-invalid')
+    live()
+  }
+  $('fields').onclick=e=>{
+    if(e.target.tagName!=='BUTTON')return
+    const el=field(+e.target.value)
+    if(Number.isFinite(amount(el.value))){
+      el.value+='+'
+      el.dispatchEvent(new Event('input',{bubbles:true}))
+    }
+    el.focus()
+    el.setSelectionRange(el.value.length,el.value.length)
+  }
+  $('fields').onkeydown=e=>{
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){
+      e.preventDefault()
+      const i=Number(e.target.id.slice(1))
+      if(i<5)field(i+1).focus()
+      else $('save').focus()
+    }
+  }
+}
+function live(){
+  const {values:vals,net}=compute({fields:values(),p:$('p').value})
+  vals.forEach((v,i)=>{
+    const bad=Number.isNaN(v),out=$('out'+i)
+    field(i).setAttribute('aria-invalid',bad)
+    out.className=bad?'error':''
+    out.textContent=bad?(i===5?'请填非负整数':/[+＋]$/.test(field(i).value)?'请补下一笔':'金额有误，最多两位小数'):v===null?'':i===5?v+' 笔':'= '+money(v)
+  })
+  $('net').textContent=money(net)
+  $('average').textContent=money(net!==null&&peopleOk($('p').value)?average(net,+$('p').value):null)
+  return vals
+}
+function fail(id,text){
+  $(id).setAttribute('aria-invalid','true')
+  $('msg').textContent=text
+  $(id).focus()
+  return false
+}
+$('save').onclick=()=>{
+  const t=currentTown(),v=$('v').value.trim(),n=$('n').value.trim(),p=$('p').value.trim()
+  if(t&&!townOk(t))return fail('town','请填写乡镇全称，避免特殊符号。')
+  if(v&&!nameOk(v))return fail('v','请填写村庄名称，避免特殊符号。')
+  if(!nameOk(n))return fail('n','填个能认出这户的称呼就能保存，请避免特殊符号。')
+  if(p&&!peopleOk(p))return fail('p','家庭人数须为 1 至 999 的整数。')
+  const moving=index>=0&&town!==t
+  const list=monthRows(t,date).slice()
+  if(list.some((r,i)=>(moving||i!==index)&&r.v===v&&r.n===n))return fail('n','本村已有同名户，请在名册中点开修改，或给同名户加区分标识。')
+  const vals=live(),bad=vals.findIndex(Number.isNaN)
+  if(bad!==-1)return fail('f'+bad,bad===5?'记账笔数请填 0 至 999999999 的整数。':'请检查'+labels[bad]+'。金额不能为负，每笔最多两位小数，单项合计须低于 100 亿元。')
+  const r={v,n,p,note:$('note').checked,fields:values(),saved:true}
+  if(index>=0&&!moving)list[index]=r
+  else list.push(r)
+  if(moving){
+    const target=byId(t,date)
+    const months={...db.months,[byId(town,date)]:rows.filter((_,i)=>i!==index),[target]:list}
+    if(!save({version:format,months,last:target}))return
+  }else if(!storeMonth(t,date,list))return
+  display(t,date,undefined,v)
+  message('已保存 '+n+' 的记录。',true)
+  window.scrollTo(0,0)
+}
+$('more').onclick=()=>{
+  $('menuTitle').textContent='更多'
+  $('links').hidden=false;$('importer').hidden=true
+  $('menu').showModal()
+}
+$('close').onclick=()=>$('menu').close()
+$('batch').onclick=()=>{
+  $('links').hidden=true;$('importer').hidden=false
+  $('menuTitle').textContent='批量粘贴名册'
+  $('townName').value=currentTown()
+  $('rows').value=''
+  preview()
+}
+$('build').onclick=()=>{
+  const input=preview(),t=$('townName').value.trim()
+  if(!input)return
+  const list=monthRows(t,date)
+  const names=new Set(list.map(houseId))
+  const dup=input.find(h=>names.has(houseId(h)))
+  if(dup)return $('rosterError').textContent=dup.v+' 的 '+dup.n+' 已在名册中，请去掉重复户再试。'
+  if(!leave())return
+  const next=list.concat(input.map(r=>({...r,note:false,fields:blank(),saved:false})))
+  if(!storeMonth(t,date,next))return
+  $('menu').close()
+  display(t,date)
+  message('已加入 '+input.length+' 户，请逐户填写本月收支。',true)
+}
+$('backup').onclick=()=>{
+  if(!db.last)return alert('请先保存第一户。')
+  if(dirty&&!confirm('备份只包含已保存的内容，是否继续？'))return
+  download(new Blob([JSON.stringify(db)],{type:'application/json'}),'收入月报备份-'+Date.now()+'.json')
+  $('menu').close()
+  message('请在下载记录中确认备份文件。',true)
+}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file)return
+  let incoming
+  try{incoming=parse(await file.text())}
+  catch{return alert('无法识别该备份，原数据未改动。')}
+  const keys=Object.keys(incoming.months)
+  const conflicts=keys.filter(k=>db.months[k]&&JSON.stringify(db.months[k])!==JSON.stringify(incoming.months[k]))
+  for(const k of conflicts){
+    const dest=new Set(incoming.months[k].map(houseId))
+    if(db.months[k].some(r=>!dest.has(houseId(r))))return alert(k+' 的备份缺少本机已有户，已停止恢复以防丢失记录。')
+  }
+  if(!leave()||!confirm('恢复 '+keys.length+' 份月报，保留其他月份。'+(conflicts.length?'以下月份将替换为备份内容，请先备份本机数据。\n'+conflicts.join('、'):'')+'\n确定恢复吗？'))return
+  if(!save({version:format,last:incoming.last,months:{...db.months,...incoming.months}}))return
+  $('menu').close()
+  display(...db.last.split('/'))
+  message('已恢复 '+keys.length+' 份月报。',true)
+}
 $('export').onclick=async()=>{
   if(busy)return
-  const all=computed(),first=all.findIndex(a=>!a.done)
+  if(dirty){$('msg').textContent='请先保存当前户，再导出。';$('msg').scrollIntoView({block:'center'});return}
+  const all=evaluateRows(),first=all.findIndex(r=>r.invalid)
   if(first!==-1){
-    show(first)
-    notice('尚有 '+all.filter(a=>!a.done).length+' 户未完成，已定位到第一户。请核实人数和备注，改正错误，补齐收支及笔数后再导出。')
-    $('notice').scrollIntoView({block:'start'})
+    display(town,date,first)
+    message('有内容格式不正确，已打开该户，请修改后再导出。')
     return
   }
   busy=true;$('export').disabled=true
   try{
-    const name=town+dateName(date)+'农村调查户收入情况统计表.xlsx'
+    const partial=all.some(r=>!r.complete)
+    const name=town+dateName(date)+'农村调查户收入情况统计表'+(partial?'（暂计）':'')+'.xlsx'
     const buffer=await workbook(town,date,all).xlsx.writeBuffer()
     download(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name)
-    notice('已生成 '+name+'，请在浏览器下载记录中查看。')
-  }catch{alert('Excel 生成或下载失败。请备份记录并检查浏览器下载权限。')}
+    message(partial?'已导出暂计表。未填项保留空白，仅统计已填数据。':'已生成 '+name+'，请在下载记录中查看。',true)
+  }catch{alert('导出失败，请检查浏览器下载权限。')}
   finally{busy=false;$('export').disabled=false}
 }
 function init(){
   fields()
-  $('month').innerHTML=options(Array.from({length:12},(_,i)=>[i+1,i+1]))
-  preview()
-  try{snapshot=localStorage.getItem(key)}
-  catch{warning('浏览器禁止本机存储。请换用普通模式，或在每次关闭前手动备份。');return}
-  if(snapshot!==null){
-    try{db=parseBackup(snapshot)}
-    catch{
-      blocked=true
-      warning('本机记录格式异常，为避免覆盖已停止写入。请在新的文件路径打开工具并恢复备份。')
-      $('setup').inert=true;$('restore').disabled=true
-      return
-    }
-    openMonth(...db.last.split('/'))
+  try{
+    snapshot=localStorage.getItem(key)
+    if(snapshot!==null)db=parse(snapshot)
+  }catch{
+    message('无法读取本机记录，为防止覆盖已停止写入。请检查浏览器存储权限，保留原数据。')
+    $('body').inert=true;$('bar').inert=true;$('more').disabled=true
+    return
   }
+  if(db.last)display(...db.last.split('/'))
+  else display('',current)
 }
 init()
 
-</script>
-</body>
-</html>
+</script></body></html>
